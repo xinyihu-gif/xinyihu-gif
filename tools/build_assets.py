@@ -171,7 +171,7 @@ def cover_10k(c):
     b = cover_frame(c, acc, H, "01", ["NLP Analysis of 10-K", "Disclosures and", "Market Reactions"],
                     [("≈ 55,000", "U.S. 10-K FILINGS"), ("0.554 vs 0.363", "TEST MACRO-F1: TF-IDF VS MAJORITY CLASS")],
                     "10-k-disclosure-nlp")
-    b.append(T("SELECTED TF-IDF COEFFICIENTS", "mono", 17, 560, 66, c["muted"], ls=1.6))
+    b.append(T("SELECTED TF-IDF FEATURES", "mono", 17, 560, 66, c["muted"], ls=1.6))
     zx, sc, top, step = 842, 150 / 1.1, 116, 34
     for v in (-1.0, -0.5, 0.5, 1.0):
         x = zx + v * sc
@@ -185,15 +185,17 @@ def cover_10k(c):
         b.append(f'<circle cx="{x:.1f}" cy="{y}" r="6" fill="{col}"/>')
         lx = (x - 14) if v < 0 else (zx - 14)
         b.append(T(name, "lt", 21, lx, y + 7, c["ink"], anchor="end"))
-    ya = top + step * 11 + 46
-    for v, lab in ((-1.0, "−1"), (0.0, "0"), (1.0, "+1")):
-        b.append(T(lab, "mono", 17, zx + v * sc, ya, c["muted"], anchor="middle"))
-    b.append(T("← positive return", "lt", 19, zx - 12, ya + 34, c["muted"], anchor="end"))
-    b.append(T("zero / negative →", "lt", 19, zx + 12, ya + 34, acc))
-    b.append(T("Illustrative terms from the fitted model, not the top-ranked features.", "lt", 16, 560, H - 44, c["muted"]))
+    # Coefficients refer to label 1 (zero or negative return).
+    # Show economic directions rather than signed numeric ticks.
+    b.append(T("Favours", "lt", 22, 708, 535, c["muted"], anchor="middle"))
+    b.append(T("positive return", "lt", 22, 708, 563, c["muted"], anchor="middle"))
+    b.append(T("Favours", "lt", 22, 952, 535, acc, anchor="middle"))
+    b.append(T("zero or negative", "lt", 22, 952, 560, acc, anchor="middle"))
+    b.append(T("return", "lt", 22, 952, 583, acc, anchor="middle"))
+    b.append(T("Illustrative terms from the fitted model, not the top-ranked features.", "lt", 16, 560, H - 25, c["muted"]))
     return svg(H, "".join(b), "Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K "
                               "filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart: "
-                              "selected TF-IDF logistic-regression coefficients from the project.")
+                              "selected TF-IDF features; negative coefficients favour positive return, positive coefficients favour zero or negative return.")
 
 
 HOURLY = [6.0774531130274, 6.10380257922325, 6.21543027955404, 6.11137740484648, 6.05822169551458,

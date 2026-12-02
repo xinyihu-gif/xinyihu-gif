@@ -13,7 +13,7 @@
 <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-10k-dark.svg">
-    <img src="assets/project-10k-light.svg" width="100%" alt="Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart of selected TF-IDF logistic-regression coefficients from the project.">
+    <img src="assets/project-10k-light.svg" width="100%" alt="Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart of selected TF-IDF features: negative coefficients favour positive return, while positive coefficients favour zero or negative return.">
   </picture>
 </a>
 
