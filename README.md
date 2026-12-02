@@ -7,7 +7,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-dark.svg">
-  <img src="assets/section-light.svg" width="100%" alt="Selected research">
+  <img src="assets/section-light.svg" width="100%" alt="Selected projects">
 </picture>
 
 <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp">

@@ -136,11 +136,11 @@ def hero(c):
 
 # ------------------------------------------------------------------ section label
 def section(c):
-    b = [T("SELECTED RESEARCH", "mono", 19, 0, 52, c["ink"], ls=3.4)]
-    w = measure("SELECTED RESEARCH", "mono", 19, 3.4)
+    b = [T("SELECTED PROJECTS", "mono", 19, 0, 52, c["ink"], ls=3.4)]
+    w = measure("SELECTED PROJECTS", "mono", 19, 3.4)
     b.append(line(w + 28, 46, W - 110, 46, c["faint"]))
     b.append(T("01 — 02", "mono", 19, W, 52, c["muted"], ls=2, anchor="end"))
-    return svg(84, "".join(b), "Selected research")
+    return svg(84, "".join(b), "Selected projects")
 
 
 # ------------------------------------------------------------------ project covers
