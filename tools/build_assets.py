@@ -226,7 +226,7 @@ def cover_austin(c):
     for h in (0, 6, 12, 18, 23):
         b.append(line(X(h), base, X(h), base + 7, c["muted"], 1.2))
         b.append(T(f"{h}h", "mono", 17, X(h), base + 32, c["muted"], anchor="middle"))
-    b.append(T("shortest: 6–7 AM", "lt", 21, X(6) - 14, Y(HOURLY[6]) + 7, c["ink"], anchor="end"))
+    b.append(T("shortest: 6–7 AM", "lt", 21, X(6) + 14, Y(HOURLY[6]) + 34, c["ink"]))
     b.append(T("Hourly means from the exploratory intraday analysis, Austin local time.", "lt", 16, 560, H - 44, c["muted"]))
     return svg(H, "".join(b), "Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million "
                               "trips in Austin, Texas, 2021; R-squared rises from 0.478 to 0.536 with a quadratic distance "
