@@ -1,39 +1,38 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Xinyi Hu. Accounting, statistics, computation. On disclosure, information, and inference.">
-</picture>
-
-I am a master's student in Applied Statistics at the University of Michigan, with an undergraduate degree in Financial Management from Nanjing University. I am interested in how corporate disclosure shapes a firm's information environment, what AI changes for accounting, and how regulation and taxation show up in the data. I approach these questions empirically, with econometrics, causal inference and statistical modeling, and with machine learning and NLP when the evidence is text.
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg">
-  <img src="assets/focus-light.svg" width="100%" alt="Note 1, research focus. Questions: disclosure and information environments; AI and accounting; regulation and taxation. Methods: empirical research and econometrics; causal inference; statistical modeling; machine learning and NLP. Tools: Python, R, Stata, SQL.">
+  <img src="assets/hero-light.svg" width="100%" alt="Xinyi Hu. Master's student in Applied Statistics, University of Michigan. Undergraduate degree in Financial Management, Nanjing University.">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/selected-dark.svg">
-  <img src="assets/selected-light.svg" width="100%" alt="Note 2, selected research">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-dark.svg">
+  <img src="assets/section-light.svg" width="100%" alt="Selected research">
 </picture>
 
 <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-10k-dark.svg">
-    <img src="assets/project-10k-light.svg" width="100%" alt="NLP Analysis of 10-K Disclosures and Market Reactions: document-level NLP on about 55,000 U.S. 10-K filings. Chart of selected TF-IDF logistic-regression coefficients from the project.">
+    <img src="assets/project-10k-light.svg" width="100%" alt="Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart of selected TF-IDF logistic-regression coefficients from the project.">
   </picture>
 </a>
+
+Do 10-K filings carry information about short-term stock return direction? A document-level pipeline compares TF-IDF, Word2Vec, FinBERT embeddings and hierarchical attention on very long financial documents.<br>
+<sub>Python &nbsp;·&nbsp; financial text analysis &nbsp;·&nbsp; NLP &nbsp;·&nbsp; machine learning &nbsp;·&nbsp; <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp"><b>View repository →</b></a></sub>
+
+<br>
 
 <a href="https://github.com/xinyihu-gif/austin-micromobility-analysis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-austin-dark.svg">
-    <img src="assets/project-austin-light.svg" width="100%" alt="Statistical Analysis of Shared Micromobility Trip Patterns: regression analysis of about 3.49 million trips in Austin, Texas, in R. Chart of mean log trip duration by local hour from the project.">
+    <img src="assets/project-austin-light.svg" width="100%" alt="Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; R-squared rises from 0.478 to 0.536 with a quadratic distance term. Chart of mean log trip duration by local hour from the project.">
   </picture>
 </a>
 
-<sub>Charts on the project cards are drawn from each repository's reported results. &nbsp;·&nbsp; [10-k-disclosure-nlp](https://github.com/xinyihu-gif/10-k-disclosure-nlp) &nbsp;·&nbsp; [austin-micromobility-analysis](https://github.com/xinyihu-gif/austin-micromobility-analysis)</sub>
+How does trip duration depend on distance, timing and vehicle type? Regression analysis with heteroskedasticity-robust inference, generalized least squares, interaction models and exploratory breakpoint analysis.<br>
+<sub>R &nbsp;·&nbsp; large-scale data processing &nbsp;·&nbsp; regression and inference &nbsp;·&nbsp; <a href="https://github.com/xinyihu-gif/austin-micromobility-analysis"><b>View repository →</b></a></sub>
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
