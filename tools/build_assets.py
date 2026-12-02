@@ -107,8 +107,8 @@ def wrap(s, face, size, width):
 def svg(w, h, body, title):
     defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in DEFS.values() if d)
     DEFS.clear()
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-            f'viewBox="0 0 {w} {h}" role="img" aria-label="{title}"><title>{title}</title>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w - 120}" height="{h}" '
+            f'viewBox="60 0 {w - 120} {h}" role="img" aria-label="{title}"><title>{title}</title>'
             f'<defs>{defs}</defs>{body}</svg>\n')
 
 
