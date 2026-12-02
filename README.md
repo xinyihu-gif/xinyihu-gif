@@ -25,7 +25,7 @@ Do 10-K filings carry information about short-term stock return direction? A doc
 <a href="https://github.com/xinyihu-gif/austin-micromobility-analysis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-austin-dark.svg">
-    <img src="assets/project-austin-light.svg" width="100%" alt="Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; R-squared rises from 0.478 to 0.536 with a quadratic distance term. Chart of mean log trip duration by local hour from the project.">
+    <img src="assets/project-austin-light.svg" width="100%" alt="Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart of mean log trip duration by local hour from the project.">
   </picture>
 </a>
 

@@ -208,8 +208,11 @@ HOURLY = [6.0774531130274, 6.10380257922325, 6.21543027955404, 6.11137740484648,
 def cover_austin(c):
     H, acc = 640, c["teal"]
     b = cover_frame(c, acc, H, "02", ["Statistical Analysis of", "Shared Micromobility", "Trip Patterns"],
-                    [("3.49 M", "TRIPS · AUSTIN, TEXAS · 2021"), ("0.478 → 0.536", "R-SQUARED: LINEAR → QUADRATIC DISTANCE")],
+                    [("3.49 M", "TRIPS · AUSTIN, TEXAS · 2021")],
                     "austin-micromobility-analysis")
+    b.append(T("Nonlinear distance terms", "lt", 32, 46, 416, c["ink"]))
+    b.append(T("improve model fit", "lt", 32, 46, 457, c["ink"]))
+    b.append(T("Scooter trips", "lt", 20, 48, 491, c["muted"]))
     b.append(T("MEAN LOG TRIP DURATION BY HOUR", "mono", 17, 560, 66, c["muted"], ls=1.6))
     x0, x1, y0, y1 = 612, 1030, 120, 450
     lo, hi = 5.6, 6.3
@@ -231,8 +234,7 @@ def cover_austin(c):
     b.append(T("shortest: 6–7 AM", "lt", 21, X(6) + 14, Y(HOURLY[6]) + 34, c["ink"]))
     b.append(T("Hourly means from the exploratory intraday analysis, Austin local time.", "lt", 16, 560, H - 44, c["muted"]))
     return svg(H, "".join(b), "Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million "
-                              "trips in Austin, Texas, 2021; R-squared rises from 0.478 to 0.536 with a quadratic distance "
-                              "term. Chart: mean log trip duration by local hour from the project.")
+                              "trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart: mean log trip duration by local hour from the project.")
 
 
 def footer(c):
