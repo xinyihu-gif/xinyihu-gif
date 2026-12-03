@@ -22,10 +22,22 @@ Do 10-K filings carry information about short-term stock return direction? A doc
 
 <br>
 
+<a href="https://github.com/xinyihu-gif/pisa-tutoring-causal-inference">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-pisa-dark.svg">
+    <img src="assets/project-pisa-light.svg" width="100%" alt="Project 02: Additional Korean-Language Instruction and Reading Performance: A Causal Inference Analysis. PISA 2018, 5,868 students in 179 schools; five causal estimators compared. Chart of absolute standardized mean differences for nine covariates before matching and after nearest-neighbour and full matching, against a 0.1 threshold.">
+  </picture>
+</a>
+
+How does additional Korean-language instruction relate to students' reading performance? Five observational causal inference estimators are compared using PISA 2018 data, with propensity-score overlap, covariate balance and specification sensitivity assessed.<br>
+<sub>Group project &nbsp;·&nbsp; R &nbsp;·&nbsp; causal inference &nbsp;·&nbsp; propensity score matching &nbsp;·&nbsp; IPW &amp; AIPW &nbsp;·&nbsp; <a href="https://github.com/xinyihu-gif/pisa-tutoring-causal-inference"><b>View repository →</b></a></sub>
+
+<br>
+
 <a href="https://github.com/xinyihu-gif/austin-micromobility-analysis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-austin-dark.svg">
-    <img src="assets/project-austin-light.svg" width="100%" alt="Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart of mean log trip duration by local hour from the project.">
+    <img src="assets/project-austin-light.svg" width="100%" alt="Project 03: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart of mean log trip duration by local hour from the project.">
   </picture>
 </a>
 

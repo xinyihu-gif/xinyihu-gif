@@ -22,10 +22,10 @@ THEMES = {
     # panel = hero background; the hero is a dark panel in both themes
     "light": dict(panel="#0F1726", panel_line="#0F1726", on_panel="#F2EDE3", on_panel_mute="#97A0AE",
                   grid="#FFFFFF", ink="#141A24", muted="#5A6372", faint="#D8DDE3", hair="#E9ECF0",
-                  gold="#A8792A", gold_hi="#D8B26A", teal="#17776F", neg="#141A24"),
+                  gold="#A8792A", gold_hi="#D8B26A", teal="#17776F", neg="#141A24", blue="#3E5C9A", blue_soft="#9FB0D3"),
     "dark": dict(panel="#111A29", panel_line="#25314A", on_panel="#F2EDE3", on_panel_mute="#97A0AE",
                  grid="#FFFFFF", ink="#E8E5DF", muted="#9AA1AC", faint="#30363D", hair="#21262D",
-                 gold="#D9B56E", gold_hi="#D9B56E", teal="#5CC2B5", neg="#C9CED6"),
+                 gold="#D9B56E", gold_hi="#D9B56E", teal="#5CC2B5", neg="#C9CED6", blue="#8EA9E8", blue_soft="#4A5A7E"),
 }
 
 
@@ -139,12 +139,12 @@ def section(c):
     b = [T("SELECTED PROJECTS", "mono", 19, 0, 52, c["ink"], ls=3.4)]
     w = measure("SELECTED PROJECTS", "mono", 19, 3.4)
     b.append(line(w + 28, 46, W - 110, 46, c["faint"]))
-    b.append(T("01 — 02", "mono", 19, W, 52, c["muted"], ls=2, anchor="end"))
+    b.append(T("01 — 03", "mono", 19, W, 52, c["muted"], ls=2, anchor="end"))
     return svg(84, "".join(b), "Selected projects")
 
 
 # ------------------------------------------------------------------ project covers
-def cover_frame(c, acc, H, idx, title, stats, repo):
+def cover_frame(c, acc, H, idx, title, stats, repo, subtitle=None):
     b = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{c["faint"]}"/>',
          f'<rect x="0" y="0" width="6" height="{H}" rx="3" fill="{acc}"/>']
     b.append(T(idx, "mono", 22, 48, 66, acc, ls=3))
@@ -152,6 +152,9 @@ def cover_frame(c, acc, H, idx, title, stats, repo):
     for ln in title:
         b.append(T(ln, "lt", 41, 46, y, c["ink"], ls=-0.3))
         y += 50
+    if subtitle:
+        b.append(T(subtitle, "lt", 26, 47, y - 12, c["muted"]))
+        y += 30
     y += 34
     for num, lab in stats:
         b.append(T(num, "lt", 46, 46, y, c["ink"]))
@@ -207,7 +210,7 @@ HOURLY = [6.0774531130274, 6.10380257922325, 6.21543027955404, 6.11137740484648,
 
 def cover_austin(c):
     H, acc = 640, c["teal"]
-    b = cover_frame(c, acc, H, "02", ["Statistical Analysis of", "Shared Micromobility", "Trip Patterns"],
+    b = cover_frame(c, acc, H, "03", ["Statistical Analysis of", "Shared Micromobility", "Trip Patterns"],
                     [("3.49 M", "TRIPS · AUSTIN, TEXAS · 2021")],
                     "austin-micromobility-analysis")
     b.append(T("Nonlinear distance terms", "lt", 32, 46, 416, c["ink"]))
@@ -233,8 +236,62 @@ def cover_austin(c):
         b.append(T(f"{h}h", "mono", 17, X(h), base + 32, c["muted"], anchor="middle"))
     b.append(T("shortest: 6–7 AM", "lt", 21, X(6) + 14, Y(HOURLY[6]) + 34, c["ink"]))
     b.append(T("Hourly means from the exploratory intraday analysis, Austin local time.", "lt", 16, 560, H - 44, c["muted"]))
-    return svg(H, "".join(b), "Project 02: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million "
+    return svg(H, "".join(b), "Project 03: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million "
                               "trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart: mean log trip duration by local hour from the project.")
+
+
+# |SMD| before and after matching for the nine covariates with |SMD| > 0.1 before matching
+# (outputs/tables/07_covariate_balance.csv, matching comparisons; unadjusted values are identical
+# for the nearest-neighbour and full-matching comparisons).
+BALANCE = [("Language learning time", 0.357, 0.010, 0.036), ("ESCS", 0.352, 0.056, 0.037),
+           ("Home possessions", 0.296, 0.069, 0.021), ("Private school", 0.267, 0.093, 0.001),
+           ("Home educational resources", 0.237, 0.046, 0.024), ("Cultural possessions", 0.236, 0.055, 0.027),
+           ("Share of low-SES students", 0.218, 0.047, 0.019), ("Teacher training share", 0.165, 0.016, 0.000),
+           ("Shortage of resources", 0.113, 0.045, 0.036)]
+
+
+def cover_pisa(c):
+    H, acc, soft = 640, c["blue"], c["blue_soft"]
+    b = cover_frame(c, acc, H, "02", ["Additional Korean-", "Language Instruction and", "Reading Performance"],
+                    [("5,868", "STUDENTS · 179 SCHOOLS · PISA 2018"), ("5", "CAUSAL ESTIMATORS COMPARED")],
+                    "pisa-tutoring-causal-inference", subtitle="A Causal Inference Analysis")
+    b.append(T("COVARIATE BALANCE · |STANDARDIZED MEAN DIFF.|", "mono", 17, 560, 66, c["muted"], ls=1.2))
+    x0, sc, top, step = 846, 470, 132, 36
+    X = lambda v: x0 + v * sc
+    bottom = top + step * 8
+    for v in (0.0, 0.2, 0.3):
+        b.append(line(X(v), top - 22, X(v), bottom + 18, c["hair"], 1.2, ' stroke-dasharray="2 5"'))
+    b.append(line(X(0.1), top - 26, X(0.1), bottom + 20, c["muted"], 1.4, ' stroke-dasharray="6 4"'))
+    for i, (name, u, nn, fm) in enumerate(BALANCE):
+        y = top + i * step
+        b.append(line(X(min(nn, fm)), y, X(u), y, c["faint"], 2))
+        b.append(f'<circle cx="{X(u):.1f}" cy="{y}" r="6" fill="none" stroke="{c["muted"]}" stroke-width="2"/>')
+        b.append(f'<circle cx="{X(nn):.1f}" cy="{y}" r="6" fill="{soft}"/>')
+        b.append(f'<circle cx="{X(fm):.1f}" cy="{y}" r="6" fill="{acc}"/>')
+        b.append(T(name, "lt", 20, x0 - 18, y + 7, c["ink"], anchor="end"))
+    ya = bottom + 44
+    for v in (0.0, 0.1, 0.2, 0.3):
+        b.append(T(f"{v:.1f}", "mono", 17, X(v), ya, c["muted"] if v != 0.1 else c["ink"], anchor="middle"))
+    # legend with the verified maximum |SMD| per design (08_balance_summary.csv)
+    ly = ya + 40
+    items = [("open", c["muted"], "Before  0.357"), ("fill", soft, "Nearest-neighbour  0.093"), ("fill", acc, "Full  0.045")]
+    lx = 560
+    for kind, col, lab in items:
+        if kind == "open":
+            b.append(f'<circle cx="{lx + 6}" cy="{ly}" r="6" fill="none" stroke="{col}" stroke-width="2"/>')
+        else:
+            b.append(f'<circle cx="{lx + 6}" cy="{ly}" r="6" fill="{col}"/>')
+        t, w = text(lab, "lt", 17, lx + 20, ly + 6, c["ink"])
+        b.append(t)
+        lx += 20 + w + 22
+    assert lx - 22 <= W - 40, lx
+    b.append(T("Legend: maximum |SMD| per design. Dashed line: 0.1 threshold.", "lt", 16, 560, H - 66, c["muted"]))
+    b.append(T("Nine covariates above 0.1 before matching. Observed covariates only.", "lt", 16, 560, H - 44, c["muted"]))
+    return svg(H, "".join(b), "Project 02: Additional Korean-Language Instruction and Reading Performance: A Causal "
+                              "Inference Analysis. PISA 2018, 5,868 students in 179 schools; five causal estimators "
+                              "compared. Chart: absolute standardized mean differences for nine covariates before "
+                              "matching and after nearest-neighbour and full matching; maximum 0.357 before, 0.093 "
+                              "and 0.045 after, against a 0.1 threshold. Balance refers to observed covariates only.")
 
 
 def footer(c):
@@ -247,7 +304,7 @@ if __name__ == "__main__":
     for old in OUT.glob("*.svg"):
         old.unlink()
     for mode, c in THEMES.items():
-        for name, fn in (("hero", hero), ("section", section), ("project-10k", cover_10k),
+        for name, fn in (("hero", hero), ("section", section), ("project-10k", cover_10k), ("project-pisa", cover_pisa),
                          ("project-austin", cover_austin), ("footer", footer)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(c))
     print("ok")
