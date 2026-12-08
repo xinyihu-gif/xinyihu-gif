@@ -46,6 +46,18 @@ How does trip duration depend on distance, timing and vehicle type? Regression a
 
 <br>
 
+<a href="https://github.com/xinyihu-gif/institutional-confidence-gss">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-gss-dark.svg">
+    <img src="assets/project-gss-light.svg" width="100%" alt="Project 04: Business or Labor? Social Class Differences in Institutional Confidence, 2018–2024. 9,201 core General Social Survey respondents across the 2018, 2022 and 2024 waves; low confidence in major companies rose across both class groups. Chart of adjusted 2018 to 2024 changes in the probability of low confidence, in percentage points with 95% confidence intervals: major companies +11.1 (lower/working) and +8.3 (middle/upper); organized labor +2.3 and +2.0, with intervals including zero. Standardized predictions from survey-weighted logistic models; regression samples of 5,716 and 4,608.">
+  </picture>
+</a>
+
+How has confidence in major companies and organized labor changed across social classes? Survey-weighted regression and standardized predictions using three waves of the General Social Survey.<br>
+<sub>R &nbsp;·&nbsp; survey statistics &nbsp;·&nbsp; logistic regression &nbsp;·&nbsp; statistical inference &nbsp;·&nbsp; <a href="https://github.com/xinyihu-gif/institutional-confidence-gss"><b>View repository →</b></a></sub>
+
+<br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
   <img src="assets/footer-light.svg" width="100%" alt="">

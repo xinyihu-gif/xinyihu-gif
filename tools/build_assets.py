@@ -7,7 +7,7 @@ which is not committed):
   - KaTeX Main, used only as a fallback for arrows (SIL OFL 1.1)
 Run:  python3 tools/build_assets.py      (requires fontTools)
 
-Chart values are copied from the two project repositories' reported results.
+Chart values are copied from the project repositories' reported results.
 """
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -22,10 +22,12 @@ THEMES = {
     # panel = hero background; the hero is a dark panel in both themes
     "light": dict(panel="#0F1726", panel_line="#0F1726", on_panel="#F2EDE3", on_panel_mute="#97A0AE",
                   grid="#FFFFFF", ink="#141A24", muted="#5A6372", faint="#D8DDE3", hair="#E9ECF0",
-                  gold="#A8792A", gold_hi="#D8B26A", teal="#17776F", neg="#141A24", blue="#3E5C9A", blue_soft="#9FB0D3"),
+                  gold="#A8792A", gold_hi="#D8B26A", teal="#17776F", neg="#141A24", blue="#3E5C9A", blue_soft="#9FB0D3",
+                  rust="#A4503C", bg="#FFFFFF"),
     "dark": dict(panel="#111A29", panel_line="#25314A", on_panel="#F2EDE3", on_panel_mute="#97A0AE",
                  grid="#FFFFFF", ink="#E8E5DF", muted="#9AA1AC", faint="#30363D", hair="#21262D",
-                 gold="#D9B56E", gold_hi="#D9B56E", teal="#5CC2B5", neg="#C9CED6", blue="#8EA9E8", blue_soft="#4A5A7E"),
+                 gold="#D9B56E", gold_hi="#D9B56E", teal="#5CC2B5", neg="#C9CED6", blue="#8EA9E8", blue_soft="#4A5A7E",
+                 rust="#D98E76", bg="#0D1117"),
 }
 
 
@@ -139,7 +141,7 @@ def section(c):
     b = [T("SELECTED PROJECTS", "mono", 19, 0, 52, c["ink"], ls=3.4)]
     w = measure("SELECTED PROJECTS", "mono", 19, 3.4)
     b.append(line(w + 28, 46, W - 110, 46, c["faint"]))
-    b.append(T("01 — 03", "mono", 19, W, 52, c["muted"], ls=2, anchor="end"))
+    b.append(T("01 — 04", "mono", 19, W, 52, c["muted"], ls=2, anchor="end"))
     return svg(84, "".join(b), "Selected projects")
 
 
@@ -293,6 +295,71 @@ def cover_pisa(c):
                               "matching and after nearest-neighbour and full matching; maximum 0.357 before, 0.093 "
                               "and 0.045 after, against a 0.1 threshold. Balance refers to observed covariates only.")
 
+# Adjusted 2018-2024 change in the probability of "hardly any" confidence, percentage points
+# (estimate, 95% CI lower, upper), copied unrounded from the institutional-confidence-gss
+# repository, tables/adjusted_contrasts.csv (rows "<class> 2024-2018").
+GSS = [("MAJOR COMPANIES", [("Lower/working", 11.0921972413392, 6.21367793771822, 15.9707165449601),
+                            ("Middle/upper", 8.30979628006837, 3.84772380643616, 12.7718687537006)]),
+       ("ORGANIZED LABOR", [("Lower/working", 2.3424498660533, -4.09967731206605, 8.78457704417265),
+                            ("Middle/upper", 2.00431083252033, -4.19016027600975, 8.19878194105041)])]
+
+
+def cover_gss(c):
+    H, acc = 640, c["rust"]
+    b = cover_frame(c, acc, H, "04", ["Business or Labor?", "Social Class Differences in", "Institutional Confidence"],
+                    [("9,201", "CORE GSS RESPONDENTS · 3 SURVEY WAVES")],
+                    "institutional-confidence-gss", subtitle="2018–2024")
+    b.append(T("Low confidence in major", "lt", 32, 46, 442, c["ink"]))
+    b.append(T("companies rose across", "lt", 32, 46, 483, c["ink"]))
+    b.append(T("both class groups", "lt", 32, 46, 524, c["ink"]))
+    b.append(T("ADJUSTED CHANGE IN LOW CONFIDENCE · 2018–2024", "mono", 17, 560, 66, c["muted"], ls=1.2))
+    lo, hi, x0, x1 = -6.0, 18.0, 744, 1032
+    X = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
+    top, bottom = 104, 382
+    for v in (-5, 5, 10, 15):
+        b.append(line(f"{X(v):.1f}", top, f"{X(v):.1f}", bottom, c["hair"], 1.2, ' stroke-dasharray="2 5"'))
+    b.append(line(f"{X(0):.1f}", top - 4, f"{X(0):.1f}", bottom, c["muted"], 1.6))
+    y = 132
+    for group, rows in GSS:
+        b.append(T(group, "mono", 15, 560, y, c["muted"], ls=1.4))
+        y += 40
+        for cls, est, lw, up in rows:
+            b.append(line(f"{X(lw):.1f}", y, f"{X(up):.1f}", y, acc, 2.4))
+            for v in (lw, up):
+                b.append(line(f"{X(v):.1f}", y - 7, f"{X(v):.1f}", y + 7, acc, 2.4))
+            if cls == "Lower/working":
+                b.append(f'<circle cx="{X(est):.1f}" cy="{y}" r="7" fill="{acc}"/>')
+            else:
+                b.append(f'<circle cx="{X(est):.1f}" cy="{y}" r="6.5" fill="{c["bg"]}" stroke="{acc}" stroke-width="2.6"/>')
+            b.append(T(f"{est:+.1f}", "mono", 16, X(est), y - 15, c["ink"], anchor="middle"))
+            b.append(T(cls, "lt", 20, 580, y + 7, c["ink"]))
+            y += 44
+        y += 14
+    base = bottom + 8
+    b.append(line(x0, base, x1, base, c["muted"], 1.2))
+    for v in (-5, 0, 5, 10, 15):
+        b.append(line(f"{X(v):.1f}", base, f"{X(v):.1f}", base + 7, c["muted"], 1.2))
+        b.append(T(f"{v:+d}".replace("-", "−") if v else "0", "mono", 17, X(v), base + 32, c["ink"] if v == 0 else c["muted"], anchor="middle"))
+    b.append(T("Percentage-point change", "lt", 18, (x0 + x1) / 2, base + 62, c["muted"], anchor="middle"))
+    ly, lx = base + 108, 560
+    b.append(f'<circle cx="{lx + 7}" cy="{ly}" r="7" fill="{acc}"/>')
+    t, w = text("Lower/working", "lt", 17, lx + 22, ly + 6, c["ink"]); b.append(t); lx += 22 + w + 26
+    b.append(f'<circle cx="{lx + 7}" cy="{ly}" r="6.5" fill="{c["bg"]}" stroke="{acc}" stroke-width="2.6"/>')
+    t, w = text("Middle/upper", "lt", 17, lx + 22, ly + 6, c["ink"]); b.append(t); lx += 22 + w + 26
+    b.append(line(lx, ly, lx + 30, ly, acc, 2.4) + line(lx, ly - 7, lx, ly + 7, acc, 2.4) + line(lx + 30, ly - 7, lx + 30, ly + 7, acc, 2.4))
+    t, w = text("95% CI", "lt", 17, lx + 42, ly + 6, c["ink"]); b.append(t); lx += 42 + w
+    assert lx <= W - 40, lx
+    b.append(T("Standardized predictions from survey-weighted logistic models.", "lt", 16, 560, H - 66, c["muted"]))
+    b.append(T("Regression samples: 5,716 (companies), 4,608 (labor).", "lt", 16, 560, H - 44, c["muted"]))
+    return svg(H, "".join(b), "Project 04: Business or Labor? Social Class Differences in Institutional Confidence, "
+                              "2018–2024. 9,201 core General Social Survey respondents across the 2018, 2022 and 2024 "
+                              "waves; low confidence in major companies rose across both class groups. Chart: adjusted "
+                              "2018 to 2024 change in the probability of low confidence, in percentage points with 95% "
+                              "confidence intervals. Major companies: lower/working +11.1 (6.2 to 16.0), middle/upper "
+                              "+8.3 (3.8 to 12.8). Organized labor: lower/working +2.3 (-4.1 to 8.8), middle/upper "
+                              "+2.0 (-4.2 to 8.2). Standardized predictions from survey-weighted logistic models; "
+                              "regression samples of 5,716 and 4,608.")
+
 
 def footer(c):
     b = [double_rule(0, W, 16, c["ink"], 1.4, 5), T("XINYI HU", "mono", 17, W, 60, c["muted"], ls=3.4, anchor="end")]
@@ -305,6 +372,7 @@ if __name__ == "__main__":
         old.unlink()
     for mode, c in THEMES.items():
         for name, fn in (("hero", hero), ("section", section), ("project-10k", cover_10k), ("project-pisa", cover_pisa),
-                         ("project-austin", cover_austin), ("footer", footer)):
+                         ("project-austin", cover_austin), ("project-gss", cover_gss),
+                         ("footer", footer)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(c))
     print("ok")
