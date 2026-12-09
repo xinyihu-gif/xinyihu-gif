@@ -176,7 +176,7 @@ def cover_10k(c):
     b = cover_frame(c, acc, H, "01", ["NLP Analysis of 10-K", "Disclosures and", "Market Reactions"],
                     [("≈ 55,000", "U.S. 10-K FILINGS"), ("0.554 vs 0.363", "TEST MACRO-F1: TF-IDF VS MAJORITY CLASS")],
                     "10-k-disclosure-nlp")
-    b.append(T("SELECTED TF-IDF FEATURES", "mono", 17, 560, 66, c["muted"], ls=1.6))
+    b.append(T("SELECTED TF-IDF FEATURE COEFFICIENTS", "mono", 17, 560, 66, c["muted"], ls=1.6))
     zx, sc, top, step = 842, 150 / 1.1, 116, 34
     for v in (-1.0, -0.5, 0.5, 1.0):
         x = zx + v * sc
@@ -200,7 +200,7 @@ def cover_10k(c):
     b.append(T("Illustrative terms from the fitted model, not the top-ranked features.", "lt", 16, 560, H - 25, c["muted"]))
     return svg(H, "".join(b), "Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K "
                               "filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart: "
-                              "selected TF-IDF features; negative coefficients favour positive return, positive coefficients favour zero or negative return.")
+                              "selected TF-IDF feature coefficients; negative coefficients favour positive return, positive coefficients favour zero or negative return.")
 
 
 HOURLY = [6.0774531130274, 6.10380257922325, 6.21543027955404, 6.11137740484648, 6.05822169551458,
@@ -213,11 +213,11 @@ HOURLY = [6.0774531130274, 6.10380257922325, 6.21543027955404, 6.11137740484648,
 def cover_austin(c):
     H, acc = 640, c["teal"]
     b = cover_frame(c, acc, H, "03", ["Statistical Analysis of", "Shared Micromobility", "Trip Patterns"],
-                    [("3.49 M", "TRIPS · AUSTIN, TEXAS · 2021")],
+                    [("3.49 M", "TRIPS · AUSTIN, TEXAS · 2021"),
+                     # rq1_fit_stats.csv: R² 0.478312 (linear log distance) vs 0.535787 (adds its square)
+                     ("0.478 → 0.536", "IN-SAMPLE R²: LINEAR VS QUADRATIC")],
                     "austin-micromobility-analysis")
-    b.append(T("Nonlinear distance terms", "lt", 32, 46, 416, c["ink"]))
-    b.append(T("improve model fit", "lt", 32, 46, 457, c["ink"]))
-    b.append(T("Scooter trips", "lt", 20, 48, 491, c["muted"]))
+    b.append(T("Log-distance specification · Scooter trips", "lt", 20, 48, 480, c["muted"]))
     b.append(T("MEAN LOG TRIP DURATION BY HOUR", "mono", 17, 560, 66, c["muted"], ls=1.6))
     x0, x1, y0, y1 = 612, 1030, 120, 450
     lo, hi = 5.6, 6.3
@@ -237,15 +237,18 @@ def cover_austin(c):
         b.append(line(X(h), base, X(h), base + 7, c["muted"], 1.2))
         b.append(T(f"{h}h", "mono", 17, X(h), base + 32, c["muted"], anchor="middle"))
     b.append(T("shortest: 6–7 AM", "lt", 21, X(6) + 14, Y(HOURLY[6]) + 34, c["ink"]))
-    b.append(T("Hourly means from the exploratory intraday analysis, Austin local time.", "lt", 16, 560, H - 44, c["muted"]))
+    b.append(T("Exploratory hourly means of ln(duration in seconds),", "lt", 16, 560, H - 66, c["muted"]))
+    b.append(T("Austin local time. Separate from the R² comparison.", "lt", 16, 560, H - 44, c["muted"]))
     return svg(H, "".join(b), "Project 03: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million "
-                              "trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart: mean log trip duration by local hour from the project.")
+                              "trips in Austin, Texas, 2021. In-sample R-squared of scooter trip-duration models rises from 0.478 (linear "
+                              "log distance) to 0.536 (adding its square). Chart: exploratory hourly means of the natural log of "
+                              "trip duration in seconds, Austin local time.")
 
 
 # |SMD| before and after matching for the nine covariates with |SMD| > 0.1 before matching
 # (outputs/tables/07_covariate_balance.csv, matching comparisons; unadjusted values are identical
 # for the nearest-neighbour and full-matching comparisons).
-BALANCE = [("Language learning time", 0.357, 0.010, 0.036), ("ESCS", 0.352, 0.056, 0.037),
+BALANCE = [("Language learning time", 0.357, 0.010, 0.036), ("Socioeconomic status (ESCS)", 0.352, 0.056, 0.037),
            ("Home possessions", 0.296, 0.069, 0.021), ("Private school", 0.267, 0.093, 0.001),
            ("Home educational resources", 0.237, 0.046, 0.024), ("Cultural possessions", 0.236, 0.055, 0.027),
            ("Share of low-SES students", 0.218, 0.047, 0.019), ("Teacher training share", 0.165, 0.016, 0.000),
@@ -287,13 +290,15 @@ def cover_pisa(c):
         b.append(t)
         lx += 20 + w + 22
     assert lx - 22 <= W - 40, lx
-    b.append(T("Legend: maximum |SMD| per design. Dashed line: 0.1 threshold.", "lt", 16, 560, H - 66, c["muted"]))
-    b.append(T("Nine covariates above 0.1 before matching. Observed covariates only.", "lt", 16, 560, H - 44, c["muted"]))
+    b.append(T("Nine covariates with |SMD| > 0.1 before matching are shown.", "lt", 16, 560, H - 88, c["muted"]))
+    b.append(T("Both matching methods reduced all 18 observed |SMDs| below 0.1.", "lt", 16, 560, H - 66, c["muted"]))
+    b.append(T("Legend: maximum |SMD| across all 18 covariates.", "lt", 16, 560, H - 44, c["muted"]))
     return svg(H, "".join(b), "Project 02: Additional Korean-Language Instruction and Reading Performance: A Causal "
                               "Inference Analysis. PISA 2018, 5,868 students in 179 schools; five causal estimators "
                               "compared. Chart: absolute standardized mean differences for nine covariates before "
-                              "matching and after nearest-neighbour and full matching; maximum 0.357 before, 0.093 "
-                              "and 0.045 after, against a 0.1 threshold. Balance refers to observed covariates only.")
+                              "matching and after nearest-neighbour and full matching, against a 0.1 threshold. Maximum "
+                              "absolute SMD across all 18 observed covariates: 0.357 before, 0.093 and 0.045 after, so both "
+                              "matching methods reduced every observed covariate below 0.1.")
 
 # Adjusted 2018-2024 change in the probability of "hardly any" confidence, percentage points
 # (estimate, 95% CI lower, upper), copied unrounded from the institutional-confidence-gss
@@ -349,11 +354,13 @@ def cover_gss(c):
     b.append(line(lx, ly, lx + 30, ly, acc, 2.4) + line(lx, ly - 7, lx, ly + 7, acc, 2.4) + line(lx + 30, ly - 7, lx + 30, ly + 7, acc, 2.4))
     t, w = text("95% CI", "lt", 17, lx + 42, ly + 6, c["ink"]); b.append(t); lx += 42 + w
     assert lx <= W - 40, lx
+    b.append(T("Low confidence = “hardly any” confidence.", "lt", 16, 560, H - 88, c["muted"]))
     b.append(T("Standardized predictions from survey-weighted logistic models.", "lt", 16, 560, H - 66, c["muted"]))
     b.append(T("Regression samples: 5,716 (companies), 4,608 (labor).", "lt", 16, 560, H - 44, c["muted"]))
     return svg(H, "".join(b), "Project 04: Business or Labor? Social Class Differences in Institutional Confidence, "
                               "2018–2024. 9,201 core General Social Survey respondents across the 2018, 2022 and 2024 "
-                              "waves; low confidence in major companies rose across both class groups. Chart: adjusted "
+                              "waves; low confidence in major companies rose across both class groups. Low confidence means "
+                              "a response of hardly any confidence. Chart: adjusted "
                               "2018 to 2024 change in the probability of low confidence, in percentage points with 95% "
                               "confidence intervals. Major companies: lower/working +11.1 (6.2 to 16.0), middle/upper "
                               "+8.3 (3.8 to 12.8). Organized labor: lower/working +2.3 (-4.1 to 8.8), middle/upper "

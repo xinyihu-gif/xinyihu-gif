@@ -13,11 +13,11 @@
 <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-10k-dark.svg">
-    <img src="assets/project-10k-light.svg" width="100%" alt="Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart of selected TF-IDF features: negative coefficients favour positive return, while positive coefficients favour zero or negative return.">
+    <img src="assets/project-10k-light.svg" width="100%" alt="Project 01: NLP Analysis of 10-K Disclosures and Market Reactions. About 55,000 U.S. 10-K filings; TF-IDF test macro-F1 0.554 versus 0.363 for the majority-class benchmark. Chart of selected TF-IDF feature coefficients: negative coefficients favour positive return, while positive coefficients favour zero or negative return.">
   </picture>
 </a>
 
-Do 10-K filings carry information about short-term stock return direction? A document-level pipeline compares TF-IDF, Word2Vec, FinBERT embeddings and hierarchical attention on very long financial documents.<br>
+Do 10-K disclosures contain predictive information about stock return direction around the filing date? A document-level pipeline compares TF-IDF, Word2Vec, FinBERT embeddings and hierarchical attention for long financial disclosures. The results suggest modest predictive information in 10-K text.<br>
 <sub>Python &nbsp;·&nbsp; financial text analysis &nbsp;·&nbsp; NLP &nbsp;·&nbsp; machine learning &nbsp;·&nbsp; <a href="https://github.com/xinyihu-gif/10-k-disclosure-nlp"><b>View repository →</b></a></sub>
 
 <br>
@@ -37,7 +37,7 @@ How does additional Korean-language instruction relate to students' reading perf
 <a href="https://github.com/xinyihu-gif/austin-micromobility-analysis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-austin-dark.svg">
-    <img src="assets/project-austin-light.svg" width="100%" alt="Project 03: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021; Nonlinear distance terms improve in-sample model fit for scooter trips. Chart of mean log trip duration by local hour from the project.">
+    <img src="assets/project-austin-light.svg" width="100%" alt="Project 03: Statistical Analysis of Shared Micromobility Trip Patterns. About 3.49 million trips in Austin, Texas, 2021. In-sample R-squared of scooter trip-duration models rises from 0.478 (linear log distance) to 0.536 (adding its square). Chart of exploratory hourly means of the natural log of trip duration in seconds, Austin local time.">
   </picture>
 </a>
 
@@ -49,7 +49,7 @@ How does trip duration depend on distance, timing and vehicle type? Regression a
 <a href="https://github.com/xinyihu-gif/institutional-confidence-gss">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-gss-dark.svg">
-    <img src="assets/project-gss-light.svg" width="100%" alt="Project 04: Business or Labor? Social Class Differences in Institutional Confidence, 2018–2024. 9,201 core General Social Survey respondents across the 2018, 2022 and 2024 waves; low confidence in major companies rose across both class groups. Chart of adjusted 2018 to 2024 changes in the probability of low confidence, in percentage points with 95% confidence intervals: major companies +11.1 (lower/working) and +8.3 (middle/upper); organized labor +2.3 and +2.0, with intervals including zero. Standardized predictions from survey-weighted logistic models; regression samples of 5,716 and 4,608.">
+    <img src="assets/project-gss-light.svg" width="100%" alt="Project 04: Business or Labor? Social Class Differences in Institutional Confidence, 2018–2024. 9,201 core General Social Survey respondents across the 2018, 2022 and 2024 waves; low confidence in major companies rose across both class groups; low confidence means a response of hardly any confidence. Chart of adjusted 2018 to 2024 changes in the probability of low confidence, in percentage points with 95% confidence intervals: major companies +11.1 (lower/working) and +8.3 (middle/upper); organized labor +2.3 and +2.0, with intervals including zero. Standardized predictions from survey-weighted logistic models; regression samples of 5,716 and 4,608.">
   </picture>
 </a>
 
